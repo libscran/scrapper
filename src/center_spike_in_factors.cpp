@@ -46,7 +46,7 @@ Rcpp::List center_spike_in_factors(Rcpp::NumericVector endogenous, Rcpp::List sp
             static_cast<double*>(e_output.begin()),
             s_ptrs,
             block_ptr,
-            sanisizer::cast<std::size_t>(num_blocks),
+            num_blocks,
             opt
         );
 

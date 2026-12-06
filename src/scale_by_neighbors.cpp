@@ -37,21 +37,21 @@ Rcpp::NumericVector scale_by_neighbors(
         set_block_weight_policy(block_weight_policy, opt.block_weight_policy, "block.weight.policy");
         set_variable_block_weight(variable_block_weight, opt.variable_block_weight_parameters, "variable.block.weight");
 
-        mumosa::BlockedIndicesFactory<int, int> factory(num_cells, block_ptr, num_blocks);
-        auto buff = factory.create_buffers<double>();
-        auto work = mumosa::create_workspace<double>(factory.sizes(), opt);
-
-        std::vector<std::shared_ptr<const BiocNeighbors::Prebuilt> > prebuilts;
+        auto buff = sanisizer::create<std::vector<double> >(num_cells);
         for (I<decltype(nmod)> x = 0; x < nmod; ++x) {
             Rcpp::NumericMatrix current(embedding[x]);
-            factory.build(  
-                sanisizer::cast<std::size_t>(current.rows()),
-                static_cast<const double*>(current.begin()),
-                *builder,
-                prebuilts,
-                buff
+            values.push_back(
+                mumosa::compute_distance_blocked(
+                    sanisizer::cast<std::size_t>(current.rows()),
+                    sanisizer::cast<int>(current.cols()),
+                    static_cast<double*>(current.begin()),
+                    block_ptr,
+                    num_blocks,
+                    *builder,
+                    buff.data(),
+                    opt
+                )
             );
-            values.push_back(mumosa::compute_distance_blocked(prebuilts, work, opt));
         }
 
     } else {
@@ -62,12 +62,16 @@ Rcpp::NumericVector scale_by_neighbors(
 
         for (I<decltype(nmod)> x = 0; x < nmod; ++x) {
             Rcpp::NumericMatrix current(embedding[x]);
-            const auto prebuilt = builder->build_unique(
-                knncolle::SimpleMatrix(sanisizer::cast<std::size_t>(current.rows()),
-                num_cells,
-                static_cast<const double*>(current.begin()))
+            values.push_back(
+                mumosa::compute_distance<int, double>(
+                    sanisizer::cast<std::size_t>(current.rows()),
+                    sanisizer::cast<int>(current.cols()),
+                    static_cast<double*>(current.begin()),
+                    *builder,
+                    dist.data(),
+                    opt
+                )
             );
-            values.push_back(mumosa::compute_distance<int, double>(*prebuilt, dist.data(), opt));
         }
     }
 

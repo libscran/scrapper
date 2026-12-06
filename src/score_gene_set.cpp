@@ -55,7 +55,7 @@ Rcpp::List score_gene_set(
         if (!sanisizer::is_equal(block_info.size(), NC)) {
             throw std::runtime_error("'block' must be the same length as the number of cells");
         }
-        met = gsdecon::compute_blocked(matrix, block_info.get(), sanisizer::cast<std::size_t>(num_blocks), opt, output);
+        met = gsdecon::compute_blocked(matrix, block_info.get(), num_blocks, opt, output);
     } else {
         met = gsdecon::compute(matrix, opt, output);
     }

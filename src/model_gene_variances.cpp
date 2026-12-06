@@ -123,7 +123,7 @@ Rcpp::List model_gene_variances(
             }
         }
 
-        scran_variances::model_gene_variances_blocked(*mat, block_ptr, sanisizer::cast<std::size_t>(num_blocks), buffers, opt);
+        scran_variances::model_gene_variances_blocked(*mat, block_ptr, num_blocks, buffers, opt);
 
         auto pb = sanisizer::create<Rcpp::List>(num_blocks);
         for (int b = 0; b < num_blocks; ++b) {

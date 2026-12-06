@@ -29,7 +29,7 @@ Rcpp::NumericVector center_size_factors(Rcpp::NumericVector size_factors, Rcpp::
             sanisizer::cast<std::size_t>(ncells),
             static_cast<double*>(output.begin()),
             block_ptr,
-            static_cast<std::size_t>(num_blocks),
+            num_blocks,
             opt
         );
 
