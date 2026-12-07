@@ -54,4 +54,4 @@ URL: https://github.com/libscran/scrapper
 BugReports: https://github.com/libscran/scrapper/issues
 VignetteBuilder: knitr
 Encoding: UTF-8
-Config/roxygen2/version: 8.1.0
+Config/roxygen2/version: 8.1.2

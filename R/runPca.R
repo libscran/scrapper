@@ -32,7 +32,6 @@
 #' If \code{NULL}, the default value in \code{\link{runPcaDefaults}} is used.
 #'
 #' This argument is only used if \code{block} is not \code{NULL} and \code{block.weight.policy = "variable"}.
-#' @param components.from.residuals Deprecated, use \code{center.scores.by.block} instead.
 #' @param center.scores.by.block Boolean indicating whether to center the PC scores within each block, see Details.
 #'
 #' If \code{NULL}, the default value in \code{\link{runPcaDefaults}} is used.
@@ -131,8 +130,7 @@ runPca <- function(
     block = NULL, 
     block.weight.policy = NULL,
     variable.block.weight = NULL,
-    components.from.residuals = NULL, 
-    center.scores.by.block = components.from.residuals,
+    center.scores.by.block = NULL,
     subset = NULL,
     extra.work = NULL,
     iterations = NULL,
@@ -147,9 +145,6 @@ runPca <- function(
 
     if (!is.null(subset)) {
         subset <- which(.subsetToLogical(subset, nrow(x), rownames(x))) - 1L
-    }
-    if (!is.null(components.from.residuals)) {
-        .Deprecated(old="components.from.residuals=", new="center.scores.by.block=")
     }
 
     out <- run_pca(

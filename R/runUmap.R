@@ -136,7 +136,6 @@
 #' Parallel optimization uses spinlocks so the number of threads should not be greater than the number of available CPUs.
 #'
 #' If \code{NULL}, the default value from \code{\link{runUmapDefaults}} is used. 
-#' @param parallel.optimization Deprecated, use \code{num.threads.optimize} instead.
 #' 
 #' @return 
 #' A numeric matrix where rows are cells and columns are the two dimensions of the embedding.
@@ -186,7 +185,6 @@ runUmap <- function(
     optimize.seed = NULL, 
     num.threads = NULL,
     num.threads.optimize = NULL,
-    parallel.optimization = FALSE,
     BNPARAM=AnnoyParam()
 ) {
     .checkSEX(x, "runUmap.se")
@@ -209,11 +207,6 @@ runUmap <- function(
         stopifnot(identical(nrow(initial.coordinates), num.obs))
         stopifnot(identical(ncol(initial.coordinates), as.integer(num.dim)))
         initial.coordinates <- t(initial.coordinates)
-    }
-
-    if (parallel.optimization) {
-        .Deprecated(msg="'parallel.optimization=' is deprecated.\nUse 'num.threads.optimize=' instead.")
-        num.threads.optimize <- num.threads
     }
 
     output <- run_umap(

@@ -6,10 +6,6 @@
 \usage{
 sanitizeSizeFactors(
   size.factors,
-  replace.zero = NULL,
-  replace.negative = NULL,
-  replace.infinite = NULL,
-  replace.nan = NULL,
   handle.zero = NULL,
   handle.negative = NULL,
   handle.infinite = NULL,
@@ -18,14 +14,6 @@ sanitizeSizeFactors(
 }
 \arguments{
 \item{size.factors}{Numeric vector of size factors across cells.}
-
-\item{replace.zero}{Deprecated, use \code{handle.zero} instead.}
-
-\item{replace.negative}{Deprecated, use \code{handle.negative} instead.}
-
-\item{replace.infinite}{Deprecated, use \code{handle.infinite} instead.}
-
-\item{replace.nan}{Deprecated, use \code{handle.nan} instead.}
 
 \item{handle.zero}{String specifying how to handle replace size factors of zero.
 If \code{"sanitize"}, zero size factors are replaced with the lowest positive factor in \code{size.factors}.

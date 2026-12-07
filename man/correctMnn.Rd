@@ -10,12 +10,6 @@ correctMnn(
   num.neighbors = NULL,
   num.steps = NULL,
   merge.policy = NULL,
-  num.mads = NULL,
-  robust.iterations = NULL,
-  robust.trim = NULL,
-  mass.cap = NULL,
-  order = NULL,
-  reference.policy = NULL,
   BNPARAM = AnnoyParam(),
   num.threads = NULL
 )
@@ -52,18 +46,6 @@ The aim is to lower compute time by encouraging more observations to be correcte
 This is effectively a compromise between \code{"variance"} and \code{"size"}.
 }
 If \code{NULL}, the default value in \code{\link{correctMnnDefaults}} is used.}
-
-\item{num.mads}{Deprecated and ignored.}
-
-\item{robust.iterations}{Deprecated and ignored.}
-
-\item{robust.trim}{Deprecated and ignored.}
-
-\item{mass.cap}{Deprecated and ignored.}
-
-\item{order}{Deprecated and ignored, the merge order is now always automatically determined.}
-
-\item{reference.policy}{Deprecated, use \code{merge.policy} instead.}
 
 \item{BNPARAM}{A \link[BiocNeighbors]{BiocNeighborParam} object specifying the nearest-neighbor algorithm to use.}
 

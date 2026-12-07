@@ -8,7 +8,6 @@
 runTsne(
   x,
   perplexity = NULL,
-  num.neighbors = NULL,
   theta = NULL,
   early.exaggeration.iterations = NULL,
   exaggeration.factor = NULL,
@@ -42,9 +41,6 @@ Alternatively, an index constructed by \code{\link[BiocNeighbors]{buildIndex}}.}
 Higher perplexities will focus on global structure, at the cost of increased runtime and decreased local resolution.
 
 If \code{NULL}, the default value in \code{\link{runTsneDefaults}} is used.}
-
-\item{num.neighbors}{Deprecated and ignored.
-The number of neighbors is now computed from \code{perplexity} via \code{tsnePerplexityToNeighbors}.}
 
 \item{theta}{Number specifying the approximation level for the Barnes-Hut calculation of repulsive forces.
 Lower values increase accuracy at the cost of increased compute time.

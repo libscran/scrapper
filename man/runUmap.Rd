@@ -30,7 +30,6 @@ runUmap(
   optimize.seed = NULL,
   num.threads = NULL,
   num.threads.optimize = NULL,
-  parallel.optimization = FALSE,
   BNPARAM = AnnoyParam()
 )
 }
@@ -192,8 +191,6 @@ If \code{NULL}, the default value from \code{\link{runUmapDefaults}} is used.}
 Parallel optimization uses spinlocks so the number of threads should not be greater than the number of available CPUs.
 
 If \code{NULL}, the default value from \code{\link{runUmapDefaults}} is used.}
-
-\item{parallel.optimization}{Deprecated, use \code{num.threads.optimize} instead.}
 
 \item{BNPARAM}{A \link[BiocNeighbors]{BiocNeighborParam} object specifying the algorithm to use.
 Only used if \code{x} is not a prebuilt index or a list of existing nearest-neighbor search results.}

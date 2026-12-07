@@ -11,8 +11,7 @@ runPca(
   block = NULL,
   block.weight.policy = NULL,
   variable.block.weight = NULL,
-  components.from.residuals = NULL,
-  center.scores.by.block = components.from.residuals,
+  center.scores.by.block = NULL,
   subset = NULL,
   extra.work = NULL,
   iterations = NULL,
@@ -57,8 +56,6 @@ See the argument of the same name in \code{\link{computeBlockWeights}} for more 
 If \code{NULL}, the default value in \code{\link{runPcaDefaults}} is used.
 
 This argument is only used if \code{block} is not \code{NULL} and \code{block.weight.policy = "variable"}.}
-
-\item{components.from.residuals}{Deprecated, use \code{center.scores.by.block} instead.}
 
 \item{center.scores.by.block}{Boolean indicating whether to center the PC scores within each block, see Details.
 

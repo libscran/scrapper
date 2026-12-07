@@ -5,7 +5,6 @@
 #' Removing them ensures that the normalized values from \code{\link{normalizeCounts}} remain finite for sensible downstream processing.
 #'
 #' @param size.factors Numeric vector of size factors across cells.
-#' @param replace.zero Deprecated, use \code{handle.zero} instead.
 #' @param handle.zero String specifying how to handle replace size factors of zero.
 #' If \code{"sanitize"}, zero size factors are replaced with the lowest positive factor in \code{size.factors}.
 #' This ensures that the normalized values will be large to reflect the extremity of the scaling, but still finite for sensible downstream processing. 
@@ -13,7 +12,6 @@
 #' If \code{"ignore"}, no action is taken.
 #' 
 #' If \code{NULL}, the default value in \code{\link{sanitizeSizeFactorsDefaults}} is used.
-#' @param replace.negative Deprecated, use \code{handle.negative} instead.
 #' @param handle.negative String specifying how to handle negative size factors.
 #' If \code{"sanitize"}, negative size factors are replaced with the lowest positive factor in \code{size.factors}.
 #' This ensures that the normalized values will be large to reflect the extremity of the scaling, but still finite for sensible downstream processing. 
@@ -21,7 +19,6 @@
 #' If \code{"ignore"}, no action is taken.
 #' 
 #' If \code{NULL}, the default value in \code{\link{sanitizeSizeFactorsDefaults}} is used.
-#' @param replace.infinite Deprecated, use \code{handle.infinite} instead.
 #' @param handle.infinite String specifying how to handle infinite size factors.
 #' If \code{"sanitize"}, infinite size factors are replaced with the largest positive factor in \code{size.factors}.
 #' This ensures that any normalized values will be, at least, finite; the choice of a relatively large replacement value reflects the extremity of the scaling.
@@ -29,7 +26,6 @@
 #' If \code{"ignore"}, no action is taken.
 #'
 #' If \code{NULL}, the default value in \code{\link{sanitizeSizeFactorsDefaults}} is used.
-#' @param replace.nan Deprecated, use \code{handle.nan} instead.
 #' @param handle.nan String specifying how to handle NaN size factors.
 #' If \code{"sanitize"}, NaN size factors are replaced with unity, e.g., scaling normalization is a no-op.
 #' If \code{"error"}, an error is raised upon encountering an NaN size factor. 
@@ -55,10 +51,6 @@
 #' @export
 sanitizeSizeFactors <- function(
     size.factors,
-    replace.zero = NULL,
-    replace.negative = NULL,
-    replace.infinite = NULL,
-    replace.nan = NULL,
     handle.zero = NULL,
     handle.negative = NULL,
     handle.infinite = NULL, 
@@ -66,23 +58,11 @@ sanitizeSizeFactors <- function(
 ) {
     sanitize_size_factors(
         size.factors,
-        handle_zero = update_handle(replace.zero, handle.zero, "zero"),
-        handle_negative = update_handle(replace.negative, handle.negative, "negative"),
-        handle_infinite = update_handle(replace.infinite, handle.infinite, "infinite"),
-        handle_nan = update_handle(replace.nan, handle.nan, "nan")
+        handle_zero = handle.zero,
+        handle_negative = handle.negative,
+        handle_infinite = handle.infinite,
+        handle_nan = handle.nan
     )
-}
-
-update_handle <- function(replace, handle, msg) {
-    if (isTRUE(replace)) {
-        .Deprecated(old=paste0("replace.", msg, "="), new=paste0("handle.", msg, "="))
-        "sanitize"
-    } else if (isFALSE(replace)) {
-        .Deprecated(old=paste0("replace.", msg, "="), new=paste0("handle.", msg, "="))
-        "ignore"
-    } else {
-        handle
-    }
 }
 
 #' Default parameters for \code{\link{sanitizeSizeFactors}}

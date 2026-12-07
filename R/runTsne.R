@@ -16,8 +16,6 @@
 #' Higher perplexities will focus on global structure, at the cost of increased runtime and decreased local resolution.
 #'
 #' If \code{NULL}, the default value in \code{\link{runTsneDefaults}} is used.
-#' @param num.neighbors Deprecated and ignored.
-#' The number of neighbors is now computed from \code{perplexity} via \code{tsnePerplexityToNeighbors}.
 #' @param theta Number specifying the approximation level for the Barnes-Hut calculation of repulsive forces.
 #' Lower values increase accuracy at the cost of increased compute time.
 #' Any value should be non-negative.
@@ -100,7 +98,6 @@
 runTsne <- function(
     x,
     perplexity = NULL,
-    num.neighbors = NULL,
     theta = NULL,
     early.exaggeration.iterations = NULL,
     exaggeration.factor = NULL,
@@ -126,11 +123,7 @@ runTsne <- function(
             num.threads <- def$num.threads
         }
 
-        if (!is.null(num.neighbors)) {
-            .Deprecated(old="num.neighbors=", new="perplexity=")
-        }
         num.neighbors <- tsnePerplexityToNeighbors(perplexity)
-
         x <- findKNN(x, k=num.neighbors, transposed=TRUE, get.index="transposed", get.distance="transposed", num.threads=num.threads, BNPARAM=BNPARAM)
     } else {
         .checkNeighborResults(x$index, x$distance)

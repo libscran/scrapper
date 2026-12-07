@@ -14,15 +14,9 @@
 #' Larger values mitigate the kissing effect but increase the risk of including inappropriately distant subpopulations into the center of mass.
 #'
 #' If \code{NULL}, the default value in \code{\link{correctMnnDefaults}} is used.
-#' @param num.mads Deprecated and ignored.
-#' @param robust.iterations Deprecated and ignored.
-#' @param robust.trim Deprecated and ignored.
-#' @param mass.cap Deprecated and ignored.
 #' @param num.threads Integer specifying the number of threads to use.
 #'
 #' If \code{NULL}, the default value in \code{\link{correctMnnDefaults}} is used.
-#' @param order Deprecated and ignored, the merge order is now always automatically determined.
-#' @param reference.policy Deprecated, use \code{merge.policy} instead. 
 #' @param merge.policy String specifying the policy to use to choose the order of batches to merge.
 #' \itemize{
 #' \item \code{"input"} will use the input order of the batches.
@@ -78,38 +72,11 @@ correctMnn <- function(
     num.neighbors = NULL, 
     num.steps = NULL,
     merge.policy = NULL,
-    num.mads=NULL,
-    robust.iterations=NULL,
-    robust.trim=NULL,
-    mass.cap=NULL,
-    order=NULL,
-    reference.policy = NULL,
     BNPARAM=AnnoyParam(),
     num.threads = NULL
 ) {
     .checkSEX(x, "correctMnn.se")
     block <- .transformFactor(block)
-
-    if (!is.null(num.mads)) {
-        .Deprecated(old="num.mads=")
-    }
-    if (!is.null(robust.iterations)) {
-        .Deprecated(old="robust.iterations=")
-    }
-    if (!is.null(robust.trim)) {
-        .Deprecated(old="robust.trim=")
-    }
-    if (!is.null(mass.cap)) {
-        .Deprecated(old="mass.cap=")
-    }
-    if (!is.null(order)) {
-        .Deprecated(old="order=")
-    }
-
-    if (!is.null(reference.policy)) {
-        merge.policy <- sub("^max-", "", reference.policy)
-        .Deprecated(old=sprintf("reference.policy=%s", deparse(reference.policy)), new=sprintf("merge.policy=%s", deparse(merge.policy)))
-    }
 
     output <- correct_mnn(
         x, 
