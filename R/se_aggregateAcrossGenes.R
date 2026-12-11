@@ -69,17 +69,12 @@ aggregateAcrossGenes.se <- function(
         }
     }
 
-    vecs <- .call(
+    mat <- .call(
         aggregateAcrossGenes,
         list(SummarizedExperiment::assay(x, assay.type)),
         list(sets=sets, num.threads=num.threads),
         more.aggr.args
     )
-    if (length(vecs)) {
-        mat <- do.call(rbind, vecs)
-    } else {
-        mat <- matrix(0, 0, ncol(x))
-    }
 
     assays <- list(mat)
     if (!is.null(output.name)) {

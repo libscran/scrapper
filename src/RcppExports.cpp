@@ -93,7 +93,7 @@ BEGIN_RCPP
 END_RCPP
 }
 // aggregate_across_genes
-Rcpp::List aggregate_across_genes(SEXP x, Rcpp::List sets, Rcpp::RObject average, Rcpp::RObject num_threads);
+Rcpp::NumericMatrix aggregate_across_genes(SEXP x, Rcpp::List sets, Rcpp::RObject average, Rcpp::RObject num_threads);
 RcppExport SEXP _scrapper_aggregate_across_genes(SEXP xSEXP, SEXP setsSEXP, SEXP averageSEXP, SEXP num_threadsSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;

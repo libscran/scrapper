@@ -2,6 +2,11 @@
 \title{scrapper News}
 \encoding{UTF-8}
 
+\section{Version 1.10.0}{\itemize{
+\item \code{aggregateAcrossGenes()} now returns a matrix instead of a list of vectors.
+Each row now contains the aggregated values for a gene set.
+}}
+
 \section{Version 1.8.0}{\itemize{
 \item Respect default options from the underlying C++ libraries in most functions.
 Specifically, almost all R defaults are now set to \code{NULL}, and we only replace the defaults in the C++ library if a non-\code{NULL} argument is passed in R.

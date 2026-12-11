@@ -23,10 +23,12 @@
 #' @param num.threads Integer specifying the number of threads to be used for aggregation.
 #'
 #' If \code{NULL}, the default value in \code{\link{aggregateAcrossGenesDefaults}} is used.
+#' @param transpose Boolean indicating whether to return the output in transposed form, i.e, rows are cells and columns are gene sets.
 #'
-#' @return List of length equal to that of \code{sets}.
-#' Each entry is a numeric vector of length equal to the number of columns in \code{x}, 
-#' containing the (weighted) sum/mean of expression values for the corresponding set across all cells.
+#' @return A numeric \link[DelayedArray]{DelayedMatrix} where each row and column corresponds to a gene set of \code{sets} and cell of \code{x}, respectively.
+#' Each row of the matrix contains the (weighted) sum/mean of expression values for the corresponding set across all cells.
+#'
+#' If \code{transpose = TRUE}, a numeric matrix is directly returned where each row and column corresponds to a cell and gene set, respectively.
 #'
 #' @author Aaron Lun
 #' @seealso
@@ -59,7 +61,8 @@
 #' 
 #' @export
 #' @importFrom beachmat initializeCpp
-aggregateAcrossGenes <- function(x, sets, average = NULL, convert = TRUE, num.threads = NULL) {
+#' @importFrom DelayedArray DelayedArray
+aggregateAcrossGenes <- function(x, sets, average = NULL, convert = TRUE, transpose = FALSE, num.threads = NULL) {
     .checkSEX(x, "aggregateAcrossGenes.se")
 
     if (convert) {
@@ -80,8 +83,13 @@ aggregateAcrossGenes <- function(x, sets, average = NULL, convert = TRUE, num.th
 
     ptr <- initializeCpp(x, .check.na=FALSE)
     output <- aggregate_across_genes(ptr, sets, average = average, num_threads = num.threads)
-    names(output) <- names(sets)
-    output
+
+    dimnames(output) <- list(colnames(x), names(sets))
+    if (transpose) {
+        output
+    } else {
+        t(DelayedArray(output))
+    }
 }
 
 .sanitizeGeneSetWithWeights <- function(genes, weights, n, names, index) {

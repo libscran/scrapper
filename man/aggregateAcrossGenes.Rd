@@ -9,6 +9,7 @@ aggregateAcrossGenes(
   sets,
   average = NULL,
   convert = TRUE,
+  transpose = FALSE,
   num.threads = NULL
 )
 }
@@ -34,14 +35,17 @@ If \code{NULL}, the default value in \code{\link{aggregateAcrossGenesDefaults}} 
 \item{convert}{Boolean indicating whether to convert gene identities to non-duplicate row indices in each entry of \code{sets}.
 Can be set to \code{FALSE} for greater efficiency if the \code{sets} already contains non-duplicated integer vectors.}
 
+\item{transpose}{Boolean indicating whether to return the output in transposed form, i.e, rows are cells and columns are gene sets.}
+
 \item{num.threads}{Integer specifying the number of threads to be used for aggregation.
 
 If \code{NULL}, the default value in \code{\link{aggregateAcrossGenesDefaults}} is used.}
 }
 \value{
-List of length equal to that of \code{sets}.
-Each entry is a numeric vector of length equal to the number of columns in \code{x}, 
-containing the (weighted) sum/mean of expression values for the corresponding set across all cells.
+A numeric \link[DelayedArray]{DelayedMatrix} where each row and column corresponds to a gene set of \code{sets} and cell of \code{x}, respectively.
+Each row of the matrix contains the (weighted) sum/mean of expression values for the corresponding set across all cells.
+
+If \code{transpose = TRUE}, a numeric matrix is directly returned where each row and column corresponds to a cell and gene set, respectively.
 }
 \description{
 Aggregate expression values across genes, potentially with weights.

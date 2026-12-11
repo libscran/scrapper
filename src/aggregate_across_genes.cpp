@@ -11,7 +11,7 @@
 #include "utils_other.h"
 
 //[[Rcpp::export(rng=false)]]
-Rcpp::List aggregate_across_genes(
+Rcpp::NumericMatrix aggregate_across_genes(
     SEXP x,
     Rcpp::List sets,
     Rcpp::RObject average,
@@ -66,16 +66,12 @@ Rcpp::List aggregate_across_genes(
     }
 
     // Constructing the outputs.
-    // Again, we use sanisizer::reserve() here to protect against reallocation.
     scran_aggregate::AggregateAcrossGenesBuffers<double> buffers;
     buffers.sum.reserve(nsets);
-    std::vector<Rcpp::NumericVector> tmp_output;
-    sanisizer::reserve(tmp_output, nsets);
-
-    sanisizer::as_size_type<Rcpp::NumericVector>(NC);
+    auto output = create_matrix<Rcpp::NumericMatrix>(NC, nsets);
+    sanisizer::product<std::size_t>(nsets, NC); // check that product inside the loop is always safe.
     for (I<decltype(nsets)> s = 0; s < nsets; ++s) {
-        tmp_output.emplace_back(NC);
-        buffers.sum.push_back(static_cast<double*>(tmp_output.back().begin()));
+        buffers.sum.push_back(static_cast<double*>(output.begin()) + sanisizer::product_unsafe<std::size_t>(s, NC));
     }
 
     scran_aggregate::AggregateAcrossGenesOptions opt;
@@ -83,10 +79,6 @@ Rcpp::List aggregate_across_genes(
     set_integer(num_threads, opt.num_threads, "num.threads");
     scran_aggregate::aggregate_across_genes(*mat, converted_sets, buffers, opt);
 
-    auto output = sanisizer::create<Rcpp::List>(nsets);
-    for (I<decltype(nsets)> s = 0; s < nsets; ++s) {
-        output[s] = std::move(tmp_output[s]);
-    }
     return output;
 }
 
