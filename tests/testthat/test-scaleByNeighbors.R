@@ -30,6 +30,19 @@ test_that("scaleByNeighbors works as expected", {
     expect_error(scaleByNeighbors(SummarizedExperiment::SummarizedExperiment()), "not supported")
 })
 
+test_that("scaleByNeighbors works with custom weights", {
+    scaled <- pcs
+    scaled[[1]] <- scaled[[1]] / 3 
+    scaled[[2]] <- scaled[[2]] / 2 
+    out <- scaleByNeighbors(scaled, BNPARAM=BiocNeighbors::VptreeParam())
+
+    # Weights are interpreted as scaling factors on the variances,
+    # so we need to square them to match the scaling of the raw distances.
+    ref <- scaleByNeighbors(pcs, modality.weights = c(3, 2, 1)^2, BNPARAM=BiocNeighbors::VptreeParam())
+    ref$scaling <- ref$scaling / ref$scaling[1]
+    expect_equal(out$scaling, ref$scaling)
+})
+
 test_that("scaleByNeighbors works as expected with blocking", {
     # Same results with duplicated blocks.
     {

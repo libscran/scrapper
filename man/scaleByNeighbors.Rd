@@ -11,7 +11,8 @@ scaleByNeighbors(
   block.weight.policy = NULL,
   variable.block.weight = NULL,
   num.threads = NULL,
-  weights = NULL,
+  modality.weights = NULL,
+  weights = modality.weights,
   BNPARAM = AnnoyParam()
 )
 }
@@ -46,9 +47,11 @@ This argument is only used if \code{block} is not \code{NULL} and \code{block.we
 
 If \code{NULL}, the default value in \code{\link{scaleByNeighborsDefaults}} is used.}
 
-\item{weights}{Numeric vector of length equal to that of \code{x}, specifying the weights to apply to each modality.
+\item{modality.weights}{Numeric vector of length equal to that of \code{x}, specifying the weights to apply to each modality.
 Each value represents a multiplier of the within-population variance of its modality, i.e., larger values increase the contribution of that modality in the combined output matrix.
 \code{NULL} is equivalent to an all-1 vector, i.e., all modalities are scaled to have the same within-population variance.}
+
+\item{weights}{Deprecated, use \code{modality.weights} instead.}
 
 \item{BNPARAM}{A \link[BiocNeighbors]{BiocNeighborParam} object specifying how to perform the neighbor search.}
 }

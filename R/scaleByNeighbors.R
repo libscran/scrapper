@@ -29,9 +29,10 @@
 #' @param num.threads Integer scalar specifying the number of threads to use.
 #'
 #' If \code{NULL}, the default value in \code{\link{scaleByNeighborsDefaults}} is used.
-#' @param weights Numeric vector of length equal to that of \code{x}, specifying the weights to apply to each modality.
+#' @param modality.weights Numeric vector of length equal to that of \code{x}, specifying the weights to apply to each modality.
 #' Each value represents a multiplier of the within-population variance of its modality, i.e., larger values increase the contribution of that modality in the combined output matrix.
 #' \code{NULL} is equivalent to an all-1 vector, i.e., all modalities are scaled to have the same within-population variance.
+#' @param weights Deprecated, use \code{modality.weights} instead.
 #'
 #' @return List containing \code{scaling}, a vector of scaling factors to be aplied to each embedding;
 #' and \code{combined}, a numeric matrix creating by scaling each entry of \code{x} by \code{scaling} and then \code{rbind}ing them together.
@@ -61,7 +62,8 @@ scaleByNeighbors <- function(
     block.weight.policy = NULL,
     variable.block.weight = NULL,
     num.threads = NULL,
-    weights= NULL,
+    modality.weights= NULL,
+    weights = modality.weights,
     BNPARAM = AnnoyParam()
 ) {
     .checkSEX(x, "scaleByNeighbors.se")
