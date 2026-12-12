@@ -61,16 +61,14 @@ sets <- list(
    foo = sample(nrow(x), 20),
    bar = sample(nrow(x), 10)
 )
-agg <- aggregateAcrossGenes(x, sets)
-str(agg)
+aggregateAcrossGenes(x, sets)
 
 # Weighted aggregation:
 sets <- list(
    foo = list(sample(nrow(x), 20), runif(20)),
    bar = list(sample(nrow(x), 10), runif(10))
 )
-agg2 <- aggregateAcrossGenes(x, sets, average = TRUE)
-str(agg2)
+aggregateAcrossGenes(x, sets, average = TRUE)
 
 }
 \seealso{
