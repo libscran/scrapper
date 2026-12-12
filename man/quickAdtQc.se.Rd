@@ -32,13 +32,18 @@ Rows correspond to antibody-derived tags (ADTs) and columns correspond to cells.
 \item{thresholds}{List containing pre-defined thresholds for each QC metric.
 This should contain zero, one or more of:
 \itemize{
-\item \code{detected}, a number containing the lower bound on the number of detected tags. 
-\item \code{subset.sum}, a named list of numbers containing the upper bound on the sum of counts in each control subset. 
+\item \code{detected}, a number specifying the lower bound on the number of detected tags. 
+\item \code{subset.sum}, a named list of numbers specifying the upper bound on the sum of counts in each control subset. 
 }
 If any element is missing, it will be filled in using the corresponding value from \code{\link{suggestAdtQcThresholds}}.
 
-If \code{block} is provided, each numeric scalar may instead be a named numeric vector containing the threshold to be used in each block.
-Otherwise, the threshold in the numeric scalar will be applied to all blocks.
+If \code{block} is provided, the threshold for each metric may be represented by:
+\itemize{
+\item A named numeric vector containing the thresholds to be used in zero, one or multiple blocks.
+Each element should be named after a block and specifies the threshold to use for that block.
+For blocks missing from this vector, the threshold is computed by \code{\link{suggestAdtQcThresholds}}.
+\item A single number representing the threshold to be used in all blocks.
+}
 
 If \code{NULL}, all thresholds are computed by \code{suggestAdtQcThresholds}.
 

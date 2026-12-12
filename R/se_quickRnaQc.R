@@ -12,15 +12,20 @@
 #' @param thresholds List containing pre-defined thresholds for each QC metric.
 #' This should contain zero, one or more of:
 #' \itemize{
-#' \item \code{sum}, a number containing the lower bound on the sum.
-#' \item \code{detected}, a number containing the lower bound on the number of detected genes. 
-#' \item \code{subset.proportion}, a named list of numbers containing the upper bound on the proportion of counts in each feature subset. 
+#' \item \code{sum}, a number specifying the lower bound on the sum.
+#' \item \code{detected}, a number specifying the lower bound on the number of detected genes. 
+#' \item \code{subset.proportion}, a named list of numbers specifying the upper bound on the proportion of counts in each feature subset. 
 #' }
 #' If any element is missing, it will be filled in using the corresponding value from \code{\link{suggestRnaQcThresholds}}.
 #'
-#' If \code{block} is provided, each number may instead be a named numeric vector containing the threshold to be used in each block.
-#' Otherwise, the threshold in the number will be applied to all blocks.
-#'
+#' If \code{block} is provided, the threshold for each metric may be represented by:
+#' \itemize{
+#' \item A named numeric vector containing the thresholds to be used in zero, one or multiple blocks.
+#' Each element should be named after a block and specifies the threshold to use for that block.
+#' For blocks missing from this vector, the threshold is computed by \code{\link{suggestRnaQcThresholds}}.
+#' \item A single number representing the threshold to be used in all blocks.
+#' }
+#' 
 #' If \code{NULL}, all thresholds are computed by \code{suggestRnaQcThresholds}.
 #'
 #' If \code{thresholds} is wrapped in an \link{AsIs}, it will be used verbatim, and \code{suggestRnaQcThresholds} will not be called.
@@ -120,12 +125,10 @@ quickRnaQc.se <- function(
             list(block=block),
             more.suggest.args
         )
-        if (is.null(thresholds)) {
-            thresholds <- thresholds.0
-        }  else {
+        if (!is.null(thresholds)) {
             names(thresholds)[names(thresholds) == "subset.proportion"] <- "subsets"
-            thresholds <- .substituteThresholds(thresholds.0, thresholds)
         }
+        thresholds <- .substituteThresholds(thresholds.0, thresholds)
     }
 
     keep <- filterRnaQcMetrics(thresholds, metrics$main, block=block)
@@ -157,31 +160,6 @@ quickRnaQc.se <- function(
     }
 
     x
-}
-
-.substituteThresholds <- function(oldt, newt, sofar = NULL) {
-    for (x in intersect(names(oldt), names(newt))) {
-        if (x == "block.ids") {
-            next
-        }
-        oldx <- oldt[[x]]
-        newx <- newt[[x]]
-        if (is.list(oldx)) {
-            oldx <- .substituteThresholds(oldx, newx, sofar = c(sofar, x))
-        } else if (is.null(names(newx))) {
-            if (length(newx) != 1) {
-                stop("expected a scalar at 'thresholds$", paste(sofar, collapse="$"), "'")
-            }
-            oldx[] <- newx
-        } else {
-            if (!identical(names(newx), names(oldx))) {
-                stop("unexpected names for 'thresholds$", paste(sofar, collapse="$"), "'")
-            }
-            oldx <- newx
-        }
-        oldt[[x]] <- oldx
-    }
-    oldt
 }
 
 #' @export

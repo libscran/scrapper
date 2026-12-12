@@ -42,14 +42,19 @@ Rows correspond to genes and columns correspond to cells.}
 \item{thresholds}{List containing pre-defined thresholds for each QC metric.
 This should contain zero, one or more of:
 \itemize{
-\item \code{sum}, a number containing the lower bound on the sum.
-\item \code{detected}, a number containing the lower bound on the number of detected genes. 
-\item \code{subset.proportion}, a named list of numbers containing the upper bound on the proportion of counts in each feature subset. 
+\item \code{sum}, a number specifying the lower bound on the sum.
+\item \code{detected}, a number specifying the lower bound on the number of detected genes. 
+\item \code{subset.proportion}, a named list of numbers specifying the upper bound on the proportion of counts in each feature subset. 
 }
 If any element is missing, it will be filled in using the corresponding value from \code{\link{suggestRnaQcThresholds}}.
 
-If \code{block} is provided, each number may instead be a named numeric vector containing the threshold to be used in each block.
-Otherwise, the threshold in the number will be applied to all blocks.
+If \code{block} is provided, the threshold for each metric may be represented by:
+\itemize{
+\item A named numeric vector containing the thresholds to be used in zero, one or multiple blocks.
+Each element should be named after a block and specifies the threshold to use for that block.
+For blocks missing from this vector, the threshold is computed by \code{\link{suggestRnaQcThresholds}}.
+\item A single number representing the threshold to be used in all blocks.
+}
 
 If \code{NULL}, all thresholds are computed by \code{suggestRnaQcThresholds}.
 

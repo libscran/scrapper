@@ -15,8 +15,13 @@
 #' }
 #' If any element is missing, it will be filled in using the corresponding value from \code{\link{suggestCrisprQcThresholds}}.
 #'
-#' If \code{block} is provided, each numeric scalar may instead be a named numeric vector containing the threshold to be used in each block.
-#' Otherwise, the threshold in the numeric scalar will be applied to all blocks.
+#' If \code{block} is provided, the threshold for each metric may be represented by:
+#' \itemize{
+#' \item A named numeric vector containing the thresholds to be used in zero, one or multiple blocks.
+#' Each element should be named after a block and specifies the threshold to use for that block.
+#' For blocks missing from this vector, the threshold is computed by \code{\link{suggestCrisprQcThresholds}}.
+#' \item A single number representing the threshold to be used in all blocks.
+#' }
 #'
 #' If \code{NULL}, all thresholds are computed by \code{suggestCrisprQcThresholds}.
 #'
@@ -74,11 +79,7 @@ quickCrisprQc.se <- function(
             list(block=block),
             more.suggest.args
         )
-        if (is.null(thresholds)) {
-            thresholds <- thresholds.0
-        } else {
-            thresholds <- .substituteThresholds(thresholds.0, thresholds)
-        }
+        thresholds <- .substituteThresholds(thresholds.0, thresholds)
     }
 
     keep <- filterCrisprQcMetrics(thresholds, metrics, block=block)
