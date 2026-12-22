@@ -20,7 +20,7 @@
     }
 }
 
-#' @importFrom DelayedArray t
+#' @importFrom BiocGenerics t
 #' @importFrom DelayedArray DelayedArray
 .addTransposedReddim <- function(x, name, mat, delayed) {
     if (delayed) {
@@ -30,7 +30,7 @@
     x
 }
 
-#' @importFrom DelayedArray t
+#' @importFrom BiocGenerics t
 #' @importFrom methods is
 #' @importClassesFrom DelayedArray DelayedArray
 .getTransposedReddim <- function(x, name) {

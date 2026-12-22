@@ -41,7 +41,7 @@
 #' \code{\link{chooseRnaHvgsWithSpikeIns.se}}, to choose HVGs with technical noise estimates from spike-in data. 
 #' 
 #' @export
-#' @importFrom S4Vectors cbind
+#' @importFrom BiocGenerics cbind
 chooseRnaHvgs.se <- function(
     x, 
     block = NULL,

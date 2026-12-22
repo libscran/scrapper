@@ -73,11 +73,11 @@ setMethod("dim", "LogNormalizedMatrixSeed", function(x) dim(x@seed))
 setMethod("dimnames", "LogNormalizedMatrixSeed", function(x) dimnames(x@seed))
 
 #' @export
-#' @importFrom DelayedArray type
+#' @importFrom BiocGenerics type
 setMethod("type", "LogNormalizedMatrixSeed", function(x) "double")
 
 #' @export
-#' @importFrom SparseArray is_sparse
+#' @importFrom S4Arrays is_sparse
 setMethod("is_sparse", "LogNormalizedMatrixSeed", function(x) is_sparse(x@seed) && x@pseudo.count == 1)
 
 .slice_size_factors <- function(x, index) { 
@@ -88,7 +88,7 @@ setMethod("is_sparse", "LogNormalizedMatrixSeed", function(x) is_sparse(x@seed) 
     sf
 }
 
-#' @importFrom DelayedArray t
+#' @importFrom BiocGenerics t
 .log_normalize <- function(mat, sf, pseudo.count, log.base) {
     norm <- t(t(mat)/sf)
     if (pseudo.count == 1) {
@@ -99,7 +99,7 @@ setMethod("is_sparse", "LogNormalizedMatrixSeed", function(x) is_sparse(x@seed) 
 }
 
 #' @export
-#' @importFrom DelayedArray extract_array
+#' @importFrom S4Arrays extract_array
 setMethod("extract_array", "LogNormalizedMatrixSeed", function(x, index) {
     core <- extract_array(x@seed, index)
     .log_normalize(core, .slice_size_factors(x, index), pseudo.count=x@pseudo.count, log.base=x@log.base)

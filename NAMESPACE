@@ -123,6 +123,11 @@ import(methods)
 importClassesFrom(DelayedArray,DelayedArray)
 importClassesFrom(S4Vectors,DataFrame)
 importClassesFrom(S4Vectors,List)
+importFrom(BiocGenerics,
+  cbind,
+  t,
+  type
+)
 importFrom(BiocNeighbors,
   AnnoyParam,
   buildIndex,
@@ -131,12 +136,13 @@ importFrom(BiocNeighbors,
 )
 importFrom(DelayedArray,
   DelayedArray,
-  extract_array,
-  new_DelayedArray,
-  t,
-  type
+  new_DelayedArray
 )
 importFrom(Rcpp,sourceCpp)
+importFrom(S4Arrays,
+  extract_array,
+  is_sparse
+)
 importFrom(S4Vectors,
   "metadata<-",
   DataFrame,
@@ -148,10 +154,7 @@ importFrom(S4Vectors,
   metadata,
   setValidity2
 )
-importFrom(SparseArray,
-  extract_sparse_array,
-  is_sparse
-)
+importFrom(SparseArray,extract_sparse_array)
 importFrom(beachmat,
   getExecutor,
   initializeCpp,
