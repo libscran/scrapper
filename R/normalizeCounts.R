@@ -64,7 +64,8 @@
 #'
 #' @export
 #' @importFrom methods is
-#' @importFrom DelayedArray DelayedArray t
+#' @importFrom BiocGenerics t
+#' @importFrom DelayedArray DelayedArray
 normalizeCounts <- function(x, size.factors, log = NULL, pseudo.count = NULL, log.base = NULL, preserve.sparsity = NULL, delayed=TRUE) {
     .checkSEX(x, "normalizeRnaCounts.se")
     if (is(x, "externalptr")) {

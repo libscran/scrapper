@@ -1,6 +1,6 @@
 Package: scrapper
-Version: 1.9.1
-Date: 2026-12-06
+Version: 1.9.2
+Date: 2026-12-22
 Authors@R: person("Aaron", "Lun", role=c("cre", "aut"), email="infinite.monkeys.with.keyboards@gmail.com")
 Title: Bindings to C++ Libraries for Single-Cell Analysis
 Description: 
@@ -13,7 +13,9 @@ Imports:
     methods,
     Rcpp,
     beachmat (>= 2.25.1),
+    BiocGenerics,
     S4Vectors,
+    S4Arrays,
     SparseArray,
     DelayedArray,
     BiocNeighbors (>= 1.99.0),
